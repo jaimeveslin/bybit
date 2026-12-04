@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2F3F73">
+<title>Capibara Market</title>
+<meta name="description" content="Capibara Market — tienda en línea con envíos a domicilio en Barranquilla.">
+<link rel="icon" type="image/png" sizes="64x64" href="/static/favicon-64.png">
+<link rel="apple-touch-icon" href="/static/favicon.png">
+<link rel="stylesheet" href="/static/style.css?v=9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="contenedor">
+
+
+  <div class="cap-anuncio">Envíos a domicilio en Barranquilla · Productos 100% originales</div>
+  <div class="cap-trust">
+    <span>🚚 Envíos a domicilio · Barranquilla</span>
+    <span>📲 Pedidos por WhatsApp: <a href="https://wa.me/573015004050" target="_blank" rel="noopener">301 500 4050</a></span>
+    <span>✉️ <a href="mailto:ventas@capibaramarket.com">ventas@capibaramarket.com</a></span>
+    <span>🏷️ Marcas reconocidas internacionalmente</span>
+  </div>
+
+  <div class="cap-hero"><img class="cap-logo" src="/static/logo.webp" alt="Capibara Market" width="240" height="204"><p class="cap-lema">Tu tienda en línea · Barranquilla</p></div>
+
+  <div id="catalogo"></div>
+
+  <div class="cap-divisor"><h2>Marcas que trabajamos</h2></div>
+  <p class="cap-sub">Cada producto que vendemos es de una marca reconocida, con trayectoria y respaldo en su país de origen.</p>
+  <div class="marcas" id="marcas"></div>
+
+  <p class="pie">Capibara Market · Barranquilla, Colombia<br>Escríbenos: <a href="mailto:ventas@capibaramarket.com">ventas@capibaramarket.com</a> · WhatsApp <a href="https://wa.me/573015004050" target="_blank" rel="noopener">301 500 4050</a></p>
+</div>
+<dialog id="visor" class="visor">
+  <button type="button" class="cerrar" id="visor-x" aria-label="Cerrar">✕</button>
+  <div class="vg">
+    <h3 id="visor-t"></h3>
+    <img class="principal" id="visor-img" alt="">
+    <div class="galeria" id="visor-gal"></div>
+  </div>
+</dialog>
+<script>
+const E = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money = n => n == null ? '$ —' : '$' + n.toLocaleString('es-CO');
+async function cargar() {
+  try {
+    const r = await fetch('/api/productos'); if (!r.ok) throw 0;
+    const d = await r.json();
+    window.PRODUCTOS = d.productos;
+    const tarjeta = p => `
+      <div class="prod">
+        <img class="${p.cat === 'polos' ? 'ropa' : ''}" src="/static/productos/${p.img}" alt="${E(p.nombre)}" loading="lazy" data-ver="${p.id}">
+        <div class="pc">
+          <div class="marca">${E(p.marca)}</div>
+          <h3>${E(p.nombre)}</h3>
+          <div class="tags">${E(p.tags)}</div>
+          <div class="desc">${E(p.desc)}</div>
+          <div class="precio">${money(p.precio)}</div>
+          <a class="cta" href="https://wa.me/573015004050?text=${encodeURIComponent('Hola, quiero pedir: ' + p.marca + ' — ' + p.nombre)}" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </div>`;
+    document.getElementById('catalogo').innerHTML = (d.categorias || []).map(c => {
+      const ps = d.productos.filter(p => p.cat === c.id); if (!ps.length) return '';
+      return `<div class="cap-divisor"><h2>${E(c.titulo)}</h2></div><div class="prods">${ps.map(tarjeta).join('')}</div>`;
+    }).join('');
+    document.getElementById('marcas').innerHTML = (d.marcas || []).map(m => `
+      <div class="marca-c">
+        <h3>${E(m.nombre)}</h3>
+        <div class="pais">${E(m.pais)}</div>
+        <p>${E(m.desc)}</p>
+      </div>`).join('');
+  } catch (e) {}
+}
+function abrirVisor(id) {
+  const p = (window.PRODUCTOS || []).find(x => x.id === id); if (!p) return;
+  const fotos = [p.img, ...(p.imgs_extra || [])];
+  document.getElementById('visor-t').textContent = p.marca + ' — ' + p.nombre;
+  const principal = document.getElementById('visor-img');
+  const ruta = f => '/static/productos/' + f;
+  principal.src = ruta(fotos[0]);
+  document.getElementById('visor-gal').innerHTML = fotos.map((f, i) => `<img src="${ruta(f)}" class="${i === 0 ? 'on' : ''}" data-f="${f}">`).join('');
+  document.getElementById('visor').showModal();
+}
+document.getElementById('catalogo').addEventListener('click', e => { const im = e.target.closest('[data-ver]'); if (im) abrirVisor(+im.dataset.ver); });
+document.getElementById('visor-gal').addEventListener('click', e => {
+  const t = e.target.closest('img'); if (!t) return;
+  document.getElementById('visor-img').src = t.src;
+  document.getElementById('visor-gal').querySelectorAll('img').forEach(i => i.classList.toggle('on', i === t));
+});
+document.getElementById('visor-x').onclick = () => document.getElementById('visor').close();
+document.getElementById('visor').addEventListener('click', e => { if (e.target.id === 'visor') document.getElementById('visor').close(); });
+cargar();
+</script>
+</body>
+</html>

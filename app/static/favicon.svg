@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280" role="img" aria-label="Pareja de capibaras cuidando su piel, con turbante de toalla">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#FFF6EC"/>
+      <stop offset="100%" stop-color="#FFE7D2"/>
+    </radialGradient>
+  </defs>
+  <rect width="440" height="280" rx="28" fill="url(#bg)"/>
+
+  <!-- sparkles -->
+  <g fill="#F7C948">
+    <path d="M108 30 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z"/>
+    <path d="M352 34 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z"/>
+    <path d="M370 58 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z"/>
+  </g>
+
+  <!-- CAPIBARA HEMBRA (izquierda) -->
+  <g transform="translate(55,60)">
+    <ellipse cx="80" cy="175" rx="82" ry="46" fill="#C98A52"/>
+    <path d="M-2 170 q82 58 164 0 l0 -16 q-82 46 -164 0 z" fill="#FFFFFF"/>
+    <ellipse cx="80" cy="88" rx="70" ry="60" fill="#C98A52"/>
+    <!-- turbante -->
+    <path d="M14 58 q66 -58 132 0 q6 30 -10 44 q-56 -34 -112 0 q-16 -14 -10 -44 z" fill="#FFFFFF"/>
+    <path d="M30 44 q50 -34 100 0" stroke="#EAD9C4" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M60 24 q20 -14 40 2" stroke="#EAD9C4" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- lazo -->
+    <g transform="translate(145,36)">
+      <path d="M0 0 q-20 -14 -26 2 q-4 12 26 10 z" fill="#F4A6C1"/>
+      <path d="M0 0 q20 -14 26 2 q4 12 -26 10 z" fill="#F4A6C1"/>
+      <circle r="6" fill="#E88AAE"/>
+    </g>
+    <!-- orejas -->
+    <ellipse cx="34" cy="48" rx="13" ry="13" fill="#C98A52"/>
+    <ellipse cx="126" cy="48" rx="13" ry="13" fill="#C98A52"/>
+    <!-- cachetes -->
+    <ellipse cx="42" cy="104" rx="13" ry="9" fill="#F0A98E" opacity=".7"/>
+    <ellipse cx="118" cy="104" rx="13" ry="9" fill="#F0A98E" opacity=".7"/>
+    <!-- hocico -->
+    <ellipse cx="80" cy="118" rx="46" ry="34" fill="#E3AF77"/>
+    <path d="M58 92 q22 -10 44 0" stroke="#5A3A20" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M62 128 q18 10 36 0" stroke="#5A3A20" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <!-- manos con espuma -->
+    <ellipse cx="46" cy="140" rx="15" ry="12" fill="#8C5A32"/>
+    <ellipse cx="114" cy="140" rx="15" ry="12" fill="#8C5A32"/>
+    <g fill="#FFFFFF">
+      <circle cx="38" cy="128" r="7"/><circle cx="48" cy="122" r="6"/><circle cx="56" cy="130" r="6"/>
+      <circle cx="122" cy="128" r="7"/><circle cx="112" cy="122" r="6"/><circle cx="104" cy="130" r="6"/>
+    </g>
+  </g>
+
+  <!-- productos entre los dos -->
+  <g transform="translate(205,196)">
+    <rect x="-9" y="0" width="18" height="30" rx="4" fill="#9FD6E0"/>
+    <rect x="-5" y="-8" width="10" height="10" rx="2" fill="#6FB8C9"/>
+  </g>
+  <g transform="translate(228,200)">
+    <rect x="-10" y="0" width="20" height="24" rx="5" fill="#F4A6C1"/>
+    <ellipse cx="0" cy="0" rx="10" ry="4" fill="#FFFFFF"/>
+  </g>
+
+  <!-- CAPIBARA MACHO (derecha) -->
+  <g transform="translate(245,60)">
+    <ellipse cx="78" cy="175" rx="84" ry="46" fill="#B87B45"/>
+    <path d="M-4 168 q82 54 164 0 l0 -15 q-82 42 -164 0 z" fill="#FFFFFF"/>
+    <ellipse cx="78" cy="88" rx="72" ry="62" fill="#B87B45"/>
+    <!-- turbante -->
+    <path d="M10 56 q68 -56 136 0 q6 30 -12 44 q-56 -32 -112 0 q-18 -14 -12 -44 z" fill="#FFFFFF"/>
+    <path d="M28 42 q50 -32 100 0" stroke="#E4D2BC" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- orejas -->
+    <ellipse cx="32" cy="48" rx="14" ry="14" fill="#B87B45"/>
+    <ellipse cx="124" cy="48" rx="14" ry="14" fill="#B87B45"/>
+    <!-- cachetes -->
+    <ellipse cx="40" cy="106" rx="13" ry="9" fill="#F0A98E" opacity=".6"/>
+    <ellipse cx="116" cy="106" rx="13" ry="9" fill="#F0A98E" opacity=".6"/>
+    <!-- hocico -->
+    <ellipse cx="78" cy="120" rx="48" ry="35" fill="#D79B5E"/>
+    <path d="M56 94 q22 -10 44 0" stroke="#4A2F18" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M60 132 q18 10 36 0" stroke="#4A2F18" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <!-- manos con espuma -->
+    <ellipse cx="44" cy="142" rx="16" ry="13" fill="#7A4D28"/>
+    <ellipse cx="112" cy="142" rx="16" ry="13" fill="#7A4D28"/>
+    <g fill="#FFFFFF">
+      <circle cx="36" cy="130" r="7"/><circle cx="46" cy="124" r="6"/><circle cx="54" cy="132" r="6"/>
+      <circle cx="120" cy="130" r="7"/><circle cx="110" cy="124" r="6"/><circle cx="102" cy="132" r="6"/>
+    </g>
+  </g>
+</svg>

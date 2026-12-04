@@ -1,0 +1,115 @@
+/* Estilos propios de Capibara Skin Care — sin ninguna dependencia de Mi Panel. */
+/* Paleta tomada del logo: azul marino, rosa, crema, naranja y amarillo */
+:root{
+  --bg:#FFF8EA;--panel:#FFFFFF;--line:rgba(27,31,75,.12);--txt:#1B1F4B;--mut:#5E6388;
+  --cap-navy:#2F3F73;--cap-navy2:#1B1F4B;--cap-cream:#FCF1D8;--cap-terra:#E32A5E;--cap-line:#F0D9A8;
+  --cap-pink:#E32A5E;--cap-pinks:#FF8FAB;--cap-orange:#F2A03D;--cap-yellow:#FFC21A;
+}
+*{box-sizing:border-box}
+html body{margin:0;font-family:'Jost',Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+h1,h2,.serif{font-family:'Playfair Display',Georgia,serif}
+
+.contenedor{max-width:1060px;margin:0 auto;padding:18px 20px 60px}
+.cap-top{display:flex;justify-content:space-between;align-items:center;padding:4px 0 18px}
+.cap-top .nombre{font-size:21px;font-weight:700;display:flex;align-items:center;gap:8px}
+
+.borrador{background:#FFF3E0;border:1px dashed #E0A830;color:#8A5A00;border-radius:4px;padding:9px 16px;font-size:12.5px;margin-bottom:14px;letter-spacing:.02em}
+
+.cap-anuncio{background:var(--cap-navy);color:#F2E9DD;text-align:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:9px 12px;border-radius:6px 6px 0 0;margin-top:14px}
+.cap-trust{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:center;background:var(--cap-cream);border:1px solid var(--cap-line);border-top:none;border-radius:0 0 6px 6px;padding:11px 16px;margin-bottom:22px;font-size:12.5px}
+.cap-trust span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.cap-trust a{color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+
+
+.cap-divisor{display:flex;align-items:center;gap:18px;margin:38px 0 20px}
+.cap-divisor::before,.cap-divisor::after{content:"";flex:1;border-top:1px solid var(--cap-line)}
+.cap-divisor h2{margin:0;font-size:22px;white-space:nowrap;color:var(--cap-terra);font-style:italic;font-weight:600}
+.cap-sub{text-align:center;margin:-14px 0 20px;font-size:13px;color:var(--mut)}
+
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.prod{background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.prod:hover{box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.prod img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#f2f0ec;cursor:pointer}
+.prod .pc{padding:16px 16px 18px;display:flex;flex-direction:column;gap:4px;flex:1;text-align:center}
+.prod .marca{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.prod h3{margin:2px 0 0;font-size:16px;line-height:1.3;font-weight:600;font-family:'Playfair Display',Georgia,serif}
+.prod .tags{font-size:11.5px;color:var(--mut);margin-top:2px}
+.prod .desc{font-size:12.5px;color:var(--txt);margin:6px 0 2px;flex:1}
+.prod .precio{font-weight:700;font-size:17px;color:var(--cap-terra);margin-top:4px}
+.prod a.cta{display:block;text-decoration:none;margin-top:10px;text-align:center;background:var(--cap-navy);color:#fff;border:none;border-radius:2px;padding:10px;font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.prod .cta:disabled{opacity:.55;cursor:not-allowed}
+
+.galeria{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.galeria img{width:90px;height:90px;object-fit:cover;border-radius:4px;cursor:pointer;border:2px solid transparent}
+.galeria img.on{border-color:var(--cap-terra)}
+
+.marcas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.marca-c{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px 18px;text-align:center}
+.marca-c h3{margin:0 0 2px;font-size:16px}
+.marca-c .pais{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--cap-terra);margin-bottom:8px}
+.marca-c p{margin:0;font-size:12.5px;color:var(--txt);line-height:1.55}
+
+/* ventana emergente (visor de fotos) */
+dialog.visor{border:none;border-radius:10px;padding:0;max-width:90vw;background:var(--panel);color:var(--txt)}
+dialog.visor[open]{position:fixed;inset:0;margin:auto;box-shadow:0 22px 44px -16px rgba(0,0,0,.35)}
+dialog.visor::backdrop{background:rgba(0,0,0,.4)}
+dialog.visor .vg{display:flex;flex-direction:column;align-items:center;padding:18px;gap:10px;position:relative}
+dialog.visor img.principal{max-width:80vw;max-height:60vh;object-fit:contain;border-radius:4px}
+dialog.visor h3{margin:0;font-family:'Playfair Display',Georgia,serif}
+dialog.visor .cerrar{position:absolute;top:10px;right:14px;background:none;border:none;font-size:22px;cursor:pointer;color:var(--mut)}
+
+.pie{text-align:center;margin-top:50px;font-size:12px;color:var(--mut)}
+
+
+.prod a.cta,.prod a.cta:hover,.prod a.cta:visited{color:#fff;text-decoration:none}
+
+.cap-hero{text-align:center;margin:6px 0 30px;padding:26px 16px 22px;border-radius:22px;background:radial-gradient(circle at 50% 0,#FFFFFF 0,var(--cap-cream) 70%);border:2px solid var(--cap-line)}
+.cap-logo{width:min(380px,78vw);height:auto;display:block;margin:0 auto}
+.cap-lema{margin:8px 0 0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--cap-navy);font-weight:600}
+.cap-anuncio{background:var(--cap-navy)!important}
+.cap-divisor h2{color:var(--cap-pink)!important}
+.cap-divisor::before,.cap-divisor::after{border-top:2px dotted var(--cap-orange)!important}
+.prod{border:2px solid var(--cap-line);border-radius:14px}
+.prod:hover{box-shadow:0 8px 22px rgba(227,42,94,.18);border-color:var(--cap-pinks)}
+.prod a.cta{background:var(--cap-pink)!important;border-radius:99px!important;transition:background .15s}
+.prod a.cta:hover{background:var(--cap-navy)!important}
+.marca-c{border:2px solid var(--cap-line);border-radius:14px}
+.marca-c .pais{color:var(--cap-orange)!important}
+.cap-trust{border:2px solid var(--cap-line);border-top:none}
+
+/* logo más pequeño y diseño adaptable (laptop, escritorio, Android, iOS) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img{max-width:100%}
+.contenedor{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));padding-bottom:max(60px,env(safe-area-inset-bottom))}
+.cap-hero{padding:16px 16px 14px;margin:6px 0 26px}
+.cap-logo{width:min(230px,60vw)}
+.cap-lema{font-size:12px}
+.prod a.cta{padding:12px 10px}
+dialog.visor{max-width:94vw;max-height:92vh;overflow:auto}
+dialog.visor .cerrar{width:44px;height:44px;top:4px;right:6px}
+@media (min-width:1500px){.contenedor{max-width:1240px}.cap-logo{width:260px}}
+@media (max-width:700px){
+  .contenedor{padding-top:12px}
+  .cap-anuncio{font-size:10.5px;letter-spacing:.05em;padding:8px 10px}
+  .cap-trust{gap:6px 14px;font-size:12px;padding:10px 12px}
+  .cap-trust span{white-space:normal;text-align:center}
+  .cap-logo{width:min(180px,52vw)}
+  .cap-divisor{margin:28px 0 16px;gap:12px}
+  .cap-divisor h2{font-size:19px}
+  .prods{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .prod .pc{padding:12px 10px 14px}
+  .prod h3{font-size:14px}
+  .prod .desc{font-size:12px}
+  .prod .precio{font-size:15px}
+  .prod a.cta{font-size:10.5px;letter-spacing:.04em}
+  .marcas{grid-template-columns:1fr;gap:10px}
+  dialog.visor img.principal{max-width:86vw;max-height:48vh}
+  .galeria img{width:64px;height:64px}
+}
+@media (max-width:360px){.prods{gap:8px}.prod h3{font-size:13px}}
+
+.prod img.ropa{object-fit:contain;background:#fff}
+
+.pie a{color:var(--cap-pink);font-weight:600;text-decoration:none}
+.pie{line-height:1.8}
+.pie a{white-space:nowrap}
